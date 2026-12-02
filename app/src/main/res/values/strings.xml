@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">NANAILA</string>
+    <string name="tagline">Intelligent Bilingual AI Companion</string>
+    <string name="auth_subtitle">Private personal memory, bilingual Bengali &amp; English voice, and Gemini intelligence — secured with your Google account.</string>
+    <string name="sign_in_google">Continue with Google</string>
+    <string name="new_chat">New Chat</string>
+    <string name="chat_history">Conversations</string>
+    <string name="memory_vault">Personal Memory</string>
+    <string name="privacy_controls">Privacy &amp; Data</string>
+    <string name="message_placeholder">Ask NANAILA in Bengali or English…</string>
+    <string name="listening_prompt">Listening… speak in Bengali or English</string>
+    <string name="stop_generation">Stop</string>
+    <string name="retry">Retry</string>
+    <string name="copy">Copy</string>
+    <string name="copied_toast">Copied to clipboard</string>
+    <string name="speak">Speak</string>
+    <string name="stop_speaking">Mute</string>
+    <string name="delete_all_data">Delete All My Data</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="mic_permission_rationale">Microphone access lets NANAILA listen to your voice in Bengali or English.</string>
+</resources>

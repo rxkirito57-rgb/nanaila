@@ -1,0 +1,180 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private assistant preferences and memory consent settings for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name."
+        },
+        "memoryEnabled": {
+          "type": "boolean",
+          "description": "Whether the user grants permission for NANAILA to remember personal context."
+        },
+        "autoSpeakResponses": {
+          "type": "boolean",
+          "description": "Whether NANAILA automatically speaks replies aloud."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["auto", "bn", "en"],
+          "description": "Preferred conversation language mode."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": ["userId", "displayName", "memoryEnabled", "autoSpeakResponses", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "PersonalMemory": {
+      "title": "PersonalMemory",
+      "description": "A private memory item saved with user permission.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID."
+        },
+        "content": {
+          "type": "string",
+          "description": "Concise remembered fact or preference."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["preference", "fact", "goal", "context"],
+          "description": "Memory category."
+        },
+        "source": {
+          "type": "string",
+          "enum": ["auto", "manual"],
+          "description": "How the memory was added."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": ["userId", "content", "category", "source", "createdAt", "updatedAt"]
+    },
+    "ChatConversation": {
+      "title": "ChatConversation",
+      "description": "A private conversation thread between the user and NANAILA.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short conversation title."
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "description": "Latest message preview snippet."
+        },
+        "languageHint": {
+          "type": "string",
+          "enum": ["en", "bn", "mixed"],
+          "description": "Detected language of the conversation."
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Number of persisted messages in the thread."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": ["userId", "title", "lastMessagePreview", "languageHint", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "An individual message within a conversation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID."
+        },
+        "conversationId": {
+          "type": "string",
+          "description": "Parent conversation document ID."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "model"],
+          "description": "Message author role."
+        },
+        "text": {
+          "type": "string",
+          "description": "Message text content."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["completed", "error", "stopped"],
+          "description": "Generation completion state."
+        },
+        "errorMessage": {
+          "type": "string",
+          "description": "Optional failure diagnostic for failed replies."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": ["userId", "conversationId", "role", "text", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User preferences and private memory consent settings."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/PersonalMemory" },
+      "description": "User-scoped private personal memories."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/ChatConversation" },
+      "description": "User-scoped chat conversation threads."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to a user's conversation thread."
+    }
+  }
+}

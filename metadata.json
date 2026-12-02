@@ -1,0 +1,6 @@
+{
+  "name": "NANAILA",
+  "description": "Futuristic personal AI assistant with Gemini AI, bilingual Bengali and English conversations, natural voice input and output, private personal memory, and chat history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
